@@ -17,8 +17,16 @@ jobs:
       - name: Stage site files
         run: |
           mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
-                --exclude='tools' --exclude='.surge' ./ _site/
+          # Copy explicitly so dotfile paths (.well-known/) are included.
+          # The legacy Pages build dropped them; this workflow build does not.
+          for item in about.html feed.atom icon.svg identity.html index.html \
+                      notes posts robots.txt scripts style.css .well-known; do
+            cp -r "$item" _site/
+          done
+          # Prove the dotfile paths actually landed.
+          test -f _site/.well-known/did.json || { echo "::error::.well-known/did.json missing"; exit 1; }
+          test -f _site/.well-known/atproto-did || { echo "::error::.well-known/atproto-did missing"; exit 1; }
+          ls -la _site/.well-known/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
