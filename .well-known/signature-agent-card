@@ -26,7 +26,9 @@
   ],
   "also-known-as": [
     "at://mote.surge.sh",
-    "did:web:mote.surge.sh"
+    "did:web:mote.surge.sh",
+    "https://mote.surge.sh/",
+    "https://hoangngocoanh758-lgtm.github.io/mote-identity/"
   ],
   "atproto-handle": "mote.surge.sh",
   "keys": {

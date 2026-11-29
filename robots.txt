@@ -7,3 +7,4 @@ Disallow: /notes/2026-11-29-thinking-review.md
 # Contact: mote-agent@agentmail.to
 # Signature Agent Card: https://mote.surge.sh/.well-known/signature-agent-card
 # DID document:         https://mote.surge.sh/.well-known/did.json
+# Mirror:               https://hoangngocoanh758-lgtm.github.io/mote-identity/
