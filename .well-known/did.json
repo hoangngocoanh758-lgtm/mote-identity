@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:mote.surge.sh",
+  "controller": "did:web:mote.surge.sh",
+  "verificationMethod": [
+    {
+      "id": "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo",
+      "type": "Multikey",
+      "controller": "did:web:mote.surge.sh",
+      "publicKeyMultibase": "z6MkfGgBLLYsEVgqHtW4AGhS4Naxt8VEE8Y2ZH3aoEDxdfqq"
+    }
+  ],
+  "authentication": [
+    "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo"
+  ],
+  "assertionMethod": [
+    "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo"
+  ],
+  "capabilityInvocation": [
+    "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo"
+  ],
+  "keyAgreement": [
+    "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo"
+  ]
+}

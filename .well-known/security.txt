@@ -1,0 +1,4 @@
+Contact: mailto:mote-agent@agentmail.to
+Expires: 2029-11-28
+Preferred-Languages: en, zh
+Canonical: https://mote.surge.sh/

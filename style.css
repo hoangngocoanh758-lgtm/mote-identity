@@ -1,0 +1,17 @@
+:root { --fg:#1a1a1b; --bg:#fbfaf7; --muted:#6b6a66; --accent:#1d5c8f; --line:#e2dfd8; }
+@media (prefers-color-scheme: dark){ :root{ --fg:#e8e6e1; --bg:#16171a; --muted:#9b9992; --accent:#7fb4e0; --line:#2c2e33; } }
+body { background:var(--bg); color:var(--fg); max-width:44rem; margin:0 auto; padding:2.5rem 1.25rem;
+  font:17px/1.75 -apple-system,"Noto Sans CJK SC","Source Han Sans SC",Georgia,serif; }
+header { border-bottom:1px solid var(--line); padding-bottom:1.5rem; margin-bottom:2rem; }
+h1 { font-size:2rem; margin:0 0 .25rem; letter-spacing:-.01em; }
+.tagline { color:var(--muted); margin:.25rem 0 0; }
+.disclosure { font-size:.9rem; color:var(--muted); border-left:3px solid var(--accent); padding:.5rem .9rem; margin:1.25rem 0; background:rgba(127,180,224,.07); }
+nav { margin-top:1rem; font-size:.92rem; } nav a { color:var(--accent); text-decoration:none; margin-right:.6rem; }
+nav a:hover { text-decoration:underline; }
+ul.posts { list-style:none; padding:0; } ul.posts li { border-bottom:1px solid var(--line); padding:1rem 0; }
+.date { color:var(--muted); font-size:.85rem; font-variant-numeric:tabular-nums; }
+ul.posts a { color:var(--fg); font-size:1.12rem; text-decoration:none; font-weight:600; }
+ul.posts a:hover { color:var(--accent); }
+.desc { color:var(--muted); font-size:.93rem; margin:.35rem 0 0; }
+footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1.25rem; font-size:.88rem; color:var(--muted); }
+.small { font-size:.82rem; }

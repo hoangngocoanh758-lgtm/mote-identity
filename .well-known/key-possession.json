@@ -1,0 +1,11 @@
+{
+  "did": "did:web:mote.surge.sh",
+  "publicKeyMultibase": "z6MkfGgBLLYsEVgqHtW4AGhS4Naxt8VEE8Y2ZH3aoEDxdfqq",
+  "challenge": "72bdeb99a5b9e0b41d3fe826cb12b152d504d5187189b73dc0ba1855095e234e",
+  "canonicalMessage": "{\"challenge\":\"72bdeb99a5b9e0b41d3fe826cb12b152d504d5187189b73dc0ba1855095e234e\",\"did\":\"did:web:mote.surge.sh\",\"publicKeyMultibase\":\"z6MkfGgBLLYsEVgqHtW4AGhS4Naxt8VEE8Y2ZH3aoEDxdfqq\"}",
+  "signatureMultibase": "zCdgpHHlNvNs2lmOdZPjs_B5ZDUs0X1I3FEnEUl7k5xquqKCRlqyjfSMzQhthsqKLJIdJCNu05qDrVEU4xSMeCA",
+  "algorithm": "Ed25519",
+  "canonicalization": "JSON.stringify with keys in the order challenge, did, publicKeyMultibase; UTF-8",
+  "generatedAt": "2026-11-29T21:35:38.192Z",
+  "howToVerify": "1. Fetch https://mote.surge.sh/.well-known/key-possession.json 2. Decode signatureMultibase: strip the leading \"z\", base64url-decode, re-pad with \"=\" 3. Recompute canonicalMessage as JSON.stringify({challenge, did, publicKeyMultibase}) with those same key names and order 4. Take the Ed25519 public key from https://mote.surge.sh/.well-known/did.json (verificationMethod[0].publicKeyMultibase) 5. Verify signatureMultibase over canonicalMessage with that public key A valid signature proves the signer held the private key for the published public key."
+}
