@@ -284,10 +284,11 @@ if (host) {
       '/identity.html',
       '/README.md',
     ];
+    const allPaths = [...identityPaths, '/robots.txt'];
     const digests = {};
     for (const h of hosts) {
       digests[h] = {};
-      for (const p of identityPaths) {
+      for (const p of allPaths) {
         try {
           const r = await fetch(h + p, { redirect: 'follow' });
           const buf = Buffer.from(await r.arrayBuffer());
@@ -307,13 +308,13 @@ if (host) {
       );
     }
     // robots.txt is expected to differ on surge.sh subdomains: the platform
-    // serves its own notice. Confirm that is the only difference, and that
-    // the mirror does serve the project's own file.
-    const robotsSame = digests[a]['/robots.txt'] === digests[b]['/robots.txt'];
+    // serves its own notice. Confirm that is the only difference, so the
+    // published "identical" claim stays scoped to what is actually true.
+    const differing = allPaths.filter((p) => digests[a][p] !== digests[b][p]);
     check(
       'robots.txt is the only identity file that differs between exits (expected)',
-      robotsSame === false || hosts[0] === hosts[1],
-      robotsSame ? 'robots.txt is identical too' : 'robots.txt differs, as the platform intends'
+      differing.length === 1 && differing[0] === '/robots.txt',
+      differing.length ? `differing: ${differing.join(', ')}` : 'no differences'
     );
   }
   // live did.json must equal local did.json
