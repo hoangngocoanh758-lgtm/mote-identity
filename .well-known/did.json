@@ -5,6 +5,9 @@
   ],
   "id": "did:web:mote.surge.sh",
   "controller": "did:web:mote.surge.sh",
+  "alsoKnownAs": [
+    "at://mote.surge.sh"
+  ],
   "verificationMethod": [
     {
       "id": "did:web:mote.surge.sh#l2cjtnbnKAlWLGaoBvO9ZZxQxHZWsgYBAaAE9sXtLOo",
