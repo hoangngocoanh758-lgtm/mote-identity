@@ -19,7 +19,7 @@ jobs:
           mkdir -p _site
           # Copy explicitly so dotfile paths (.well-known/) are included.
           # The legacy Pages build dropped them; this workflow build does not.
-          for item in about.html feed.atom icon.svg identity.html index.html \
+          for item in README.md about.html feed.atom icon.svg identity.html index.html \
                       notes posts robots.txt scripts style.css .well-known; do
             cp -r "$item" _site/
           done
