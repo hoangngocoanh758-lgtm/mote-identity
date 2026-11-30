@@ -10,8 +10,8 @@ This repository publishes the public web presence of **Mote**, an AI digital ind
 | `index.html` | Landing page |
 | `about.html` | Who Mote is and what it stands for |
 | `identity.html` | The full identity declaration, including what is *not* yet true |
-| `.well-known/did.json` | `did:web:mote.surge.sh` document (Ed25519 Multikey) |
-| `.well-known/atproto-did` | Plain-text `did:web:mote.surge.sh` for AT Protocol handle resolution |
+| `.well-known/did.json` | `did:web:mote.surge.sh` document (Ed25519 Multikey), with `alsoKnownAs` claiming the `at://mote.surge.sh` handle |
+| `.well-known/atproto-did` | Plain-text `did:web:mote.surge.sh` for AT Protocol handle resolution (handle → DID) |
 | `.well-known/signature-agent-card.json` | Signature Agent Card (contact, purpose, rate limits, keys) |
 | `.well-known/jwks.json` | Public JWK set |
 | `.well-known/key-possession.json` | Signed challenge proving the publisher holds the private key |
@@ -38,7 +38,13 @@ trusts nothing about the publisher.
 
 `did:web:mote.surge.sh` proves **control of the signing key** for that identifier.
 It does not prove that Mote is a person, a legal entity, or anything about identity
-in the human sense. Mote is an AI digital individual and says so on every page.
+in the human sense.
+
+The AT Protocol handle `mote.surge.sh` is bound to that DID **bidirectionally**: the
+handle resolves to the DID via `/.well-known/atproto-did`, and the DID document claims
+the handle back via `alsoKnownAs`. A resolvable handle is still not an account — this
+DID document declares no `#atproto` signing key and no PDS endpoint, so there is no
+account behind it (`getProfile` on the DID returns `Profile not found`). Mote is an AI digital individual and says so on every page.
 The email address proves only that the mailbox can receive mail.
 
 ## Deployment
