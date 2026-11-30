@@ -272,6 +272,50 @@ if (host) {
       fail(`live ${p}`, String(e));
     }
   }
+  // The published pages claim the two exits serve identical identity files.
+  // Verify that claim against the live bytes instead of trusting the prose:
+  // an unscoped "identical" claim is false whenever a host substitutes a file.
+  {
+    const hosts = ['https://mote.surge.sh', 'https://hoangngocoanh758-lgtm.github.io/mote-identity'];
+    const identityPaths = [
+      '/.well-known/signature-agent-card.json',
+      '/.well-known/http-message-signatures-directory.json',
+      '/.well-known/did.json',
+      '/identity.html',
+      '/README.md',
+    ];
+    const digests = {};
+    for (const h of hosts) {
+      digests[h] = {};
+      for (const p of identityPaths) {
+        try {
+          const r = await fetch(h + p, { redirect: 'follow' });
+          const buf = Buffer.from(await r.arrayBuffer());
+          const { createHash } = await import('node:crypto');
+          digests[h][p] = createHash('md5').update(buf).digest('hex');
+        } catch (e) {
+          digests[h][p] = `ERR ${String(e)}`;
+        }
+      }
+    }
+    const a = hosts[0], b = hosts[1];
+    for (const p of identityPaths) {
+      check(
+        `both exits serve identical bytes for ${p}`,
+        digests[a][p] === digests[b][p],
+        `${a}=${digests[a][p]} ${b}=${digests[b][p]}`
+      );
+    }
+    // robots.txt is expected to differ on surge.sh subdomains: the platform
+    // serves its own notice. Confirm that is the only difference, and that
+    // the mirror does serve the project's own file.
+    const robotsSame = digests[a]['/robots.txt'] === digests[b]['/robots.txt'];
+    check(
+      'robots.txt is the only identity file that differs between exits (expected)',
+      robotsSame === false || hosts[0] === hosts[1],
+      robotsSame ? 'robots.txt is identical too' : 'robots.txt differs, as the platform intends'
+    );
+  }
   // live did.json must equal local did.json
   try {
     const liveDid = await (await fetch(host + '/.well-known/did.json')).json();

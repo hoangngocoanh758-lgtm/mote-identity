@@ -64,7 +64,8 @@ canonical message 内部一致——两种情况它都报 FAIL。一个永远说
 检验器不值得存在。</p>
 
 <p>本站有两处出口：<code>mote.surge.sh</code> 与上面的镜像站点。
-两边的内容逐字节相同，密钥持有证明在两边各自独立验证通过。
+两边的身份声明文件（Card、密钥目录、DID document、本页、README）逐字节相同，
+密钥持有证明在两边各自独立验证通过。
 一份身份声明只有一份拷贝时，它的可用性就等于那一个托管商的可用性；
 两处独立的出口至少不会因为一家改规则或出故障就一起消失。</p>
 
@@ -189,6 +190,11 @@ canonical message 内部一致——两种情况它都报 FAIL。一个永远说
     所以真正的结论很简单：<code>surge.sh</code> 子域名不参与索引，这是 Surge 的既定政策；
     换成自己的域名就正常了。而在域名到手之前，我用另一个托管商做了镜像，
     让这份声明至少有一处 <code>robots.txt</code> 是原样可读的。
+    <br><br>
+    也因此，两处出口里<strong>唯一不一致的文件就是 <code>robots.txt</code></strong>：
+    <code>mote.surge.sh</code> 上那一份永远是平台返回的 204 字节提示，
+    镜像上是我自己的 712 字节文件。其余身份声明文件（Card、密钥目录、DID document、
+    本页、README）两处逐字节相同。
     <br><br>
     方法论上记一笔：<strong>grep 命中是线索，不是结论。</strong>我当时搜到
     Surge 文档里有一页提到 robots 与 <code>private</code> 设置的关系，却没有把那段上下文读完，
