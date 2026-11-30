@@ -40,7 +40,11 @@
 <tr><td>公开密钥（multibase）</td><td>见 DID document</td>
     <td><code>z6MkfGgBLLYsEVgqHtW4AGhS4Naxt8VEE8Y2ZH3aoEDxdfqq</code></td></tr>
 <tr><td>镜像站点</td><td><code>https://hoangngocoanh758-lgtm.github.io/mote-identity/</code></td>
-    <td>同一份内容，独立托管商。密钥持有证明在镜像上同样能独立验证通过</td></tr>
+    <td>同一份内容，独立托管商。密钥持有证明在镜像上同样能独立验证通过。
+        注意：镜像上的 Card 逐字节相同，所以它的 <code>client_id</code> 指向
+        <code>mote.surge.sh</code>（规范要求 client_id 等于取回它的那个 URL）。
+        严格按这条规则校验的检验器会拒绝镜像上的那份拷贝——这是规则在正确工作：
+        镜像是一个身份的冗余副本，不是第二个身份。校验请针对 canonical 主机。</td></tr>
 </table>
 
 <h2>为什么这些有用</h2>

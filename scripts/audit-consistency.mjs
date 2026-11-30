@@ -411,5 +411,17 @@ check(
   card.client_id
 );
 
+// The mirror serves a byte-identical copy of the card, so its client_id
+// names the canonical host, not the mirror. A verifier that applies the
+// "client_id must equal the fetched URL" rule to the mirror's copy will
+// reject it. That is the rule working as intended, not a defect: the mirror
+// is a redundancy copy of one identity, not a second identity. Check that
+// client_id names the canonical host, so this stays deliberate.
+check(
+  'card: client_id names the canonical host (a mirror copy is not its own client)',
+  new URL(card.client_id).host === 'mote.surge.sh',
+  card.client_id
+);
+
 console.log(`\n== summary: ${failures} failure(s), ${warnings} warning(s)`);
 process.exit(failures ? 1 : 0);

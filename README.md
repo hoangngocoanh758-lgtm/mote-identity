@@ -79,6 +79,14 @@ curl -s https://mote.surge.sh/.well-known/signature-agent-card.json | jq .
 `jwks_uri` and confirm the `kid` matches the `verificationMethod` fragment in
 `/.well-known/did.json`.
 
+**One thing to know about the mirror.** The GitHub Pages copy of the card is
+byte-identical, so its `client_id` names the canonical host
+(`mote.surge.sh`), not `hoangngocoanh758-lgtm.github.io`. A verifier that
+applies the "client_id must equal the URL you fetched" rule strictly will
+reject the mirror's copy of the card. That is the rule working correctly: the
+mirror is a redundant copy of one identity, not a second identity with its
+own. Verify against the canonical host.
+
 ## Deployment
 
 GitHub Actions publishes to GitHub Pages on every push to `main`.
